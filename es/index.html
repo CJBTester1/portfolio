@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
@@ -36,13 +36,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Caveat Brush";
-  src: url("../fonts/caveat-brush-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   --paper: #fafaf7;
@@ -55,7 +48,6 @@
   --on-film: #d9d7cf;
   --font-sans: "Archivo", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --font-hand: "Caveat Brush", "Comic Sans MS", cursive;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -262,52 +254,22 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0;
   scroll-snap-align: start;
 }
-.frame img {
+.frame img,
+.frame video {
   display: block;
   height: var(--h);
   width: auto;
   max-width: none;
+}
+.frame video {
+  aspect-ratio: 1 / 1;
+  background: var(--film);
 }
 .frame figcaption {
   width: 0;
   min-width: 100%;
   margin-top: 12px;
   color: var(--on-film);
-}
-.grease {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--h);
-  overflow: visible;
-  pointer-events: none;
-}
-.grease path {
-  fill: none;
-  stroke: var(--grease);
-  stroke-width: 3;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 4000;
-  stroke-dashoffset: 0;
-  animation: draw-in 0.9s ease-out both;
-}
-@keyframes draw-in {
-  from { stroke-dashoffset: 4000; }
-  to { stroke-dashoffset: 0; }
-}
-.pick {
-  position: absolute;
-  top: -32px;
-  right: -6px;
-  font-family: var(--font-hand);
-  font-size: 1.25rem;
-  line-height: 1;
-  color: var(--grease);
-  transform: rotate(-4deg);
-  white-space: nowrap;
-  pointer-events: none;
 }
 
 /* Video slot (markup lives in a comment until a clip exists) */
@@ -461,11 +423,19 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 0 1em;
 }
 .foot .small { color: var(--graphite); font-size: 0.92rem; margin-bottom: 0.4em; }
+.foot-grid { display: grid; gap: 28px; }
+.foot-text { min-width: 0; }
+.me { margin: 0; width: 160px; max-width: 100%; order: -1; }
+.me img { display: block; width: 100%; height: auto; box-sizing: border-box; border: 6px solid var(--film); background: var(--film); }
+.me figcaption { margin-top: 10px; color: var(--graphite); }
+@media (min-width: 640px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr) 200px; align-items: start; }
+  .me { order: 0; width: 200px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .grease path { stroke-dasharray: none; stroke-dashoffset: 0; }
 }
 </style>
 </head>
@@ -495,10 +465,8 @@ a:hover { text-decoration-thickness: 2px; }
   </div>
   <div class="strip" role="region" tabindex="0" aria-label="Mejores fotogramas, desliza para ver más">
     <figure class="frame">
-      <svg class="grease" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="none" d="M 52 5 C 80 4, 97 21, 97 49 C 97 78, 77 96, 48 95 C 19 95, 3 77, 3 50 C 3 22, 23 6, 55 6 C 66 6, 74 8, 80 11"/><path fill="none" d="M 44 9 C 18 11, 1 30, 4 56 C 7 83, 30 97, 60 93 C 84 90, 99 70, 95 42 C 92 20, 74 5, 50 5"/></svg>
-      <span class="pick" aria-hidden="true">elegida</span>
-      <img src="../img/woof-christmas-480.webp" srcset="../img/woof-christmas-480.webp 480w, ../img/woof-christmas-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="610" loading="eager" fetchpriority="high" decoding="async" alt="Publicación navideña de Woofoscopes: una luna, el trineo de Papá Noel, un gato con gorro de Papá Noel y un perro león con cornamenta de reno">
-      <figcaption class="label">FR 01 · PUBLICACIÓN 1:1</figcaption>
+      <video src="../video/woof-capricorn-reel.mp4" poster="../video/woof-capricorn-poster.webp" width="360" height="360" autoplay muted loop playsinline controls preload="auto" aria-label="Reel de Woofoscopes: un beagle con cuernos de cabra y mochila escala una montaña rocosa, una publicación de Capricornio"></video>
+      <figcaption class="label">FR 01 · REEL · 1:1 EN BUCLE</figcaption>
     </figure>
     <figure class="frame">
       <img src="../img/dog-3-480.webp" srcset="../img/dog-3-480.webp 480w, ../img/dog-3-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1004" loading="lazy" decoding="async" alt="Primer plano de un perro negro con las orejas erguidas y los ojos ámbar, con luz suave de ventana">
@@ -532,14 +500,12 @@ a:hover { text-decoration-thickness: 2px; }
   </div>
   <div class="strip" role="region" tabindex="0" aria-label="Fotogramas de Woofoscopes, desliza para ver más">
     <figure class="frame">
-      <svg class="grease" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="none" d="M 52 5 C 80 4, 97 21, 97 49 C 97 78, 77 96, 48 95 C 19 95, 3 77, 3 50 C 3 22, 23 6, 55 6 C 66 6, 74 8, 80 11"/><path fill="none" d="M 44 9 C 18 11, 1 30, 4 56 C 7 83, 30 97, 60 93 C 84 90, 99 70, 95 42 C 92 20, 74 5, 50 5"/></svg>
-      <span class="pick" aria-hidden="true">elegida</span>
-      <img src="../img/woof-reindogs-480.webp" srcset="../img/woof-reindogs-480.webp 480w, ../img/woof-reindogs-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="495" loading="lazy" decoding="async" alt="Cinco perros con cornamenta de reno, nariz roja y gorro de Papá Noel, con copos de nieve cayendo de fondo">
-      <figcaption class="label">FR 01 · DIAPOSITIVA DE CARRUSEL</figcaption>
+      <video src="../video/woof-capricorn-reel.mp4" poster="../video/woof-capricorn-poster.webp" width="360" height="360" autoplay muted loop playsinline controls preload="metadata" aria-label="Reel de Woofoscopes: un beagle con cuernos de cabra y mochila escala una montaña rocosa, una publicación de Capricornio"></video>
+      <figcaption class="label">FR 01 · REEL · 1:1 EN BUCLE</figcaption>
     </figure>
     <figure class="frame">
-      <img src="../img/woof-christmas-480.webp" srcset="../img/woof-christmas-480.webp 480w, ../img/woof-christmas-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="610" loading="lazy" decoding="async" alt="Horóscopo navideño de Woofoscopes: una luna, el trineo de Papá Noel, un gato con gorro de Papá Noel y un perro león con cornamenta de reno">
-      <figcaption class="label">FR 02 · PUBLICACIÓN 1:1</figcaption>
+      <img src="../img/woof-reindogs-480.webp" srcset="../img/woof-reindogs-480.webp 480w, ../img/woof-reindogs-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="495" loading="lazy" decoding="async" alt="Cinco perros con cornamenta de reno, nariz roja y gorro de Papá Noel, con copos de nieve cayendo de fondo">
+      <figcaption class="label">FR 02 · DIAPOSITIVA DE CARRUSEL</figcaption>
     </figure>
     <figure class="frame">
       <img src="../img/woof-joke-480.webp" srcset="../img/woof-joke-480.webp 480w, ../img/woof-joke-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="610" loading="lazy" decoding="async" alt="Meme de perros de Woofoscopes: una mujer trabajando con su portátil y un perrito en el regazo, con un texto sobre el entorno de trabajo ideal">
@@ -551,7 +517,7 @@ a:hover { text-decoration-thickness: 2px; }
     </figure>
   </div>
   <div class="wrap">
-    <p class="link-row"><a class="textlink" href="https://www.instagram.com/woofoscopes/" target="_blank" rel="noopener noreferrer">Abrir @woofoscopes en Instagram</a></p>
+    <p class="link-row"><a class="textlink" href="https://www.instagram.com/woofoscopes/" target="_blank" rel="noopener noreferrer">Abrir @woofoscopes en Instagram</a> · <a class="textlink" href="https://www.instagram.com/reel/DDoDWLuiQNk/" target="_blank" rel="noopener noreferrer">Ver este reel en Instagram</a></p>
     <p class="label tags">Branding · Planificación de contenidos · Diseño gráfico · Textos · Reels</p>
   </div>
 </section>
@@ -565,8 +531,6 @@ a:hover { text-decoration-thickness: 2px; }
   </div>
   <div class="strip" role="region" tabindex="0" aria-label="Fotogramas de mi fotografía, desliza para ver más">
     <figure class="frame">
-      <svg class="grease" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="none" d="M 52 5 C 80 4, 97 21, 97 49 C 97 78, 77 96, 48 95 C 19 95, 3 77, 3 50 C 3 22, 23 6, 55 6 C 66 6, 74 8, 80 11"/><path fill="none" d="M 44 9 C 18 11, 1 30, 4 56 C 7 83, 30 97, 60 93 C 84 90, 99 70, 95 42 C 92 20, 74 5, 50 5"/></svg>
-      <span class="pick" aria-hidden="true">elegida</span>
       <img src="../img/dog-1-480.webp" srcset="../img/dog-1-480.webp 480w, ../img/dog-1-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1025" loading="lazy" decoding="async" alt="Un perro negro descansando en un banco de madera bajo la cálida luz de la tarde, mirando a la cámara">
       <figcaption class="label">FR 01 · MÓVIL · LUZ NATURAL</figcaption>
     </figure>
@@ -759,15 +723,24 @@ VIDEO SLOT: not shown until Chris supplies a 10-30 s clip. Then add video/clip.m
 
 <footer class="foot">
   <div class="wrap">
-    <h2 class="big">Hablamos.</h2>
-    <p class="btns">
+    <div class="foot-grid">
+      <div class="foot-text">
+        <h2 class="big">Hablamos.</h2>
+        <p class="btns">
       
-      <a class="btn btn-primary" href="https://wa.me/34672885256" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
-    </p>
-    <p class="number">+34 672 885 256</p>
-    <p>O por Instagram: <a class="textlink" href="https://www.instagram.com/woofoscopes/" target="_blank" rel="noopener noreferrer">@woofoscopes</a></p>
-    <p class="small">Consúltame tarifas y disponibilidad.</p>
-    <p class="small">&copy; 2026 Chris</p>
+          <a class="btn btn-primary" href="https://wa.me/34672885256" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        </p>
+        <p class="number">+34 672 885 256</p>
+        <p>O por Instagram: <a class="textlink" href="https://www.instagram.com/cjbruckshaw/" target="_blank" rel="noopener noreferrer">@cjbruckshaw</a></p>
+        <p>O por correo: <a class="textlink" href="&#109;&#97;&#x69;&#108;&#x74;&#111;&#58;&#x62;&#114;&#117;&#99;&#107;&#115;&#x68;&#97;&#119;&#x63;&#x68;&#x72;&#105;&#x73;&#64;&#x67;&#109;&#97;&#105;&#108;&#x2e;&#99;&#x6f;&#x6d;">Mándame un correo</a></p>
+        <p class="small">Consúltame tarifas y disponibilidad.</p>
+        <p class="small">&copy; 2026 Chris</p>
+      </div>
+      <figure class="me">
+        <img src="../img/profile-320.webp" srcset="../img/profile-320.webp 320w, ../img/profile-640.webp 640w" sizes="(min-width: 640px) 200px, 160px" width="640" height="800" loading="lazy" decoding="async" alt="Chris con luz cálida de tarde y una camisa de lino abierta">
+        <figcaption class="label">ESE SOY YO · MÁLAGA</figcaption>
+      </figure>
+    </div>
   </div>
 </footer>
 
