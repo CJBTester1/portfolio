@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Chris · Contenido para redes y fotografía</title>
+<link rel="alternate" hreflang="en" href="https://cjbtester1.github.io/portfolio/">
+<link rel="alternate" hreflang="es" href="https://cjbtester1.github.io/portfolio/es/">
+<meta name="description" content="Chris crea contenido para redes sociales, diseño y webs en Málaga. Fotos, vídeos cortos y algunas ideas para diciembre.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chris · Contenido para redes, diseño y web">
+<meta property="og:description" content="Contenido para redes sociales, diseño y webs en Málaga. Un pequeño portfolio y algunas ideas para diciembre.">
+<meta property="og:url" content="https://cjbtester1.github.io/portfolio/es/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://cjbtester1.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fafaf7;
+  --ink: #161615;
+  --graphite: #5b5a55;
+  --rule: #d8d7cf;
+  --film: #1c1b19;
+  --grease: #c8281d;
+  --on-grease: #ffffff;
+  --on-film: #d9d7cf;
+  --font-sans: "Archivo", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111110;
+    --ink: #ecebe5;
+    --graphite: #a9a79f;
+    --rule: #2e2d2a;
+    --film: #000000;
+    --grease: #ff6a55;
+    --on-grease: #111110;
+    --on-film: #d9d7cf;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111110;
+  --ink: #ecebe5;
+  --graphite: #a9a79f;
+  --rule: #2e2d2a;
+  --film: #000000;
+  --grease: #ff6a55;
+  --on-grease: #111110;
+  --on-film: #d9d7cf;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+[id] { scroll-margin-top: 64px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--paper);
+}
+:focus-visible { outline: 3px solid var(--grease); outline-offset: 3px; }
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.4rem, 10vw, 4rem); line-height: 1.02; }
+h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; max-width: 65ch; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--graphite);
+  margin: 0;
+}
+.eyebrow { margin-bottom: 14px; }
+.note { color: var(--graphite); font-size: 0.88rem; }
+.intro { color: var(--graphite); }
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 12;
+  background: var(--grease);
+  color: var(--on-grease);
+  padding: 12px 16px;
+  border-radius: 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* Top bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+.bar-nav { display: flex; align-items: center; gap: 0; }
+.bar-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.bar-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.bar-nav .sep { color: var(--graphite); }
+.bar-nav .wa { margin-left: 6px; }
+
+/* Buttons */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid var(--grease);
+  border-radius: 2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary { background: var(--grease); color: var(--on-grease); }
+.btn-secondary { background: none; color: var(--ink); border-color: var(--ink); }
+.btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hero and sections */
+.hero { padding: 40px 0 36px; }
+.lead { font-size: 1.25rem; line-height: 1.45; margin: 0 0 24px; }
+.sheet { padding: 44px 0; border-top: 1px solid var(--rule); }
+.data { color: var(--ink); margin: 22px 0 0; }
+.tags { margin: 18px 0 0; }
+.link-row { margin: 18px 0 0; }
+
+/* Strip: film band with a scroll-snap row of frames */
+.strip {
+  --h: clamp(240px, 60vw, 400px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: max(calc(16px + env(safe-area-inset-left, 0px)), calc((100% - 760px) / 2 + 16px));
+  scroll-padding-right: max(calc(16px + env(safe-area-inset-right, 0px)), calc((100% - 760px) / 2 + 16px));
+  padding-top: 36px;
+  padding-bottom: 16px;
+  padding-left: max(calc(16px + env(safe-area-inset-left, 0px)), calc((100% - 760px) / 2 + 16px));
+  padding-right: max(calc(16px + env(safe-area-inset-right, 0px)), calc((100% - 760px) / 2 + 16px));
+  background: var(--film);
+  scrollbar-width: thin;
+  scrollbar-color: var(--graphite) var(--film);
+  margin-top: 28px;
+}
+.frame {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.frame img,
+.frame video {
+  display: block;
+  height: var(--h);
+  width: auto;
+  max-width: none;
+}
+.frame video {
+  aspect-ratio: 1 / 1;
+  background: var(--film);
+}
+.frame figcaption {
+  width: 0;
+  min-width: 100%;
+  margin-top: 12px;
+  color: var(--on-film);
+}
+
+/* Video slot (markup lives in a comment until a clip exists) */
+.video-frame video {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: var(--film);
+}
+
+/* Build cards */
+.card {
+  flex: 0 0 auto;
+  width: min(78vw, 320px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  overflow: hidden;
+}
+.card img { display: block; width: 100%; height: auto; }
+.card-body { padding: 16px; }
+.card-body h3 { margin-bottom: 0.3em; }
+.card-body p { margin-bottom: 0.8em; }
+.card-body .note { margin-bottom: 0.8em; }
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  align-items: start;
+  background: var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.pair img { background: var(--paper); }
+.cain-svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 16px auto 0;
+  padding: 0 8px;
+}
+.cain-svg .line { stroke: var(--graphite); stroke-width: 2; }
+.cain-svg .node { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.cain-svg .core { fill: var(--grease); }
+.cain-svg text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+.cain-svg .core-label { fill: var(--on-grease); font-size: 17px; }
+
+/* Shot list (December ideas) */
+.shots {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.shots li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.shots .fmt { color: var(--graphite); }
+.shots h3 { margin: 0 0 0.2em; }
+.shots p { margin: 0; }
+@media (min-width: 640px) {
+  .shots li { grid-template-columns: 150px 1fr; }
+}
+.plan-title { margin: 34px 0 0; }
+.plan {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.plan li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.plan .week {
+  display: block;
+  margin-bottom: 4px;
+}
+@media (min-width: 640px) {
+  .plan { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .plan li {
+    border-bottom: 0;
+    border-top: 3px solid var(--ink);
+    padding: 12px 0 0;
+  }
+}
+.marker {
+  color: var(--grease);
+  font-size: 0.8rem;
+  margin: 14px 0 0;
+}
+.consent {
+  font-weight: 700;
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  margin: 22px 0 0;
+}
+
+/* How I work */
+.how {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 14px;
+}
+.how li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.how li::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+
+/* Footer */
+.foot { border-top: 1px solid var(--rule); padding: 44px 0 calc(56px + env(safe-area-inset-bottom, 0px)); }
+.foot .big { margin-bottom: 0.4em; }
+.foot .btns { margin-bottom: 16px; }
+.foot .number {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.05rem;
+  user-select: all;
+  margin: 0 0 1em;
+}
+.foot .small { color: var(--graphite); font-size: 0.92rem; margin-bottom: 0.4em; }
+.foot-grid { display: grid; gap: 28px; }
+.foot-text { min-width: 0; }
+.me { margin: 0; width: 160px; max-width: 100%; order: -1; }
+.me img { display: block; width: 100%; height: auto; box-sizing: border-box; border: 6px solid var(--film); background: var(--film); }
+.me figcaption { margin-top: 10px; color: var(--graphite); }
+@media (min-width: 640px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr) 200px; align-items: start; }
+  .me { order: 0; width: 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido principal</a>
+
+<header class="bar">
+  <div class="wrap">
+    <span class="label">CHRIS · MÁLAGA</span>
+    <nav class="bar-nav" aria-label="Idioma y contacto">
+      <a href="../" hreflang="en" lang="en">EN</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="./" hreflang="es" aria-current="page">ES</a>
+      
+      <a class="wa" href="https://wa.me/34672885256" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="label eyebrow">CONTENIDO PARA REDES · FOTO · DISEÑO</p>
+    <h1>Contenido que se parece a ti.</h1>
+    <p class="lead">Creo contenido para redes sociales, diseño y webs en Málaga.</p>
+  </div>
+  <div class="strip" role="region" tabindex="0" aria-label="Mejores fotogramas, desliza para ver más">
+    <figure class="frame">
+      <img src="../img/dog-3-480.webp" srcset="../img/dog-3-480.webp 480w, ../img/dog-3-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1004" loading="eager" fetchpriority="high" decoding="async" alt="Primer plano de un perro negro con las orejas erguidas y los ojos ámbar, con luz suave de ventana">
+      <figcaption class="label">FR 01 · RETRATO · LUZ DE VENTANA</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/dog-1-480.webp" srcset="../img/dog-1-480.webp 480w, ../img/dog-1-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1025" loading="lazy" decoding="async" alt="Un perro negro descansando en un banco de madera bajo la cálida luz de la tarde, mirando a la cámara">
+      <figcaption class="label">FR 02 · RETRATO · SOL DE TARDE</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="btns">
+      
+      <a class="btn btn-primary" href="https://wa.me/34672885256" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+      <a class="btn btn-secondary" href="#ideas">Ver mis ideas para diciembre</a>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="woof" aria-labelledby="h-woof">
+  <div class="wrap">
+    <p class="label eyebrow">HOJA DE CONTACTOS 01 · WOOFOSCOPES</p>
+    <h2 id="h-woof">Woofoscopes</h2>
+    <p>Woofoscopes es una marca de Instagram que he creado: &ldquo;Horóscopos y astrología para tu perrito&rdquo;, pensada para quienes aman a los perros y disfrutan de un poco de diversión en su feed.</p>
+    <p>Diseño cada publicación y escribo los textos: un carrusel semanal de horóscopos, publicaciones de Navidad, memes de perros e historias destacadas como Starsigns y Dog Breed Zodiac. Una edición navideña llegó a tener 13 diapositivas, con música.</p>
+    <p class="label data">~1.700 SEGUIDORES · 34 PUBLICACIONES · SERIE SEMANAL</p>
+  </div>
+  <div class="strip" role="region" tabindex="0" aria-label="Fotogramas de Woofoscopes, desliza para ver más">
+    <figure class="frame">
+      <video src="../video/woof-capricorn-reel.mp4" poster="../video/woof-capricorn-poster.webp" width="360" height="360" autoplay muted loop playsinline controls preload="metadata" aria-label="Reel de Woofoscopes: un beagle con cuernos de cabra y mochila escala una montaña rocosa, una publicación de Capricornio"></video>
+      <figcaption class="label">FR 01 · REEL · 1:1 EN BUCLE</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/woof-reindogs-480.webp" srcset="../img/woof-reindogs-480.webp 480w, ../img/woof-reindogs-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="495" loading="lazy" decoding="async" alt="Cinco perros con cornamenta de reno, nariz roja y gorro de Papá Noel, con copos de nieve cayendo de fondo">
+      <figcaption class="label">FR 02 · DIAPOSITIVA DE CARRUSEL</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/woof-joke-480.webp" srcset="../img/woof-joke-480.webp 480w, ../img/woof-joke-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="610" loading="lazy" decoding="async" alt="Meme de perros de Woofoscopes: una mujer trabajando con su portátil y un perrito en el regazo, con un texto sobre el entorno de trabajo ideal">
+      <figcaption class="label">FR 03 · PUBLICACIÓN 1:1</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/woof-profile-480.webp" srcset="../img/woof-profile-480.webp 480w, ../img/woof-profile-610.webp 610w" sizes="(max-width: 600px) 70vw, 420px" width="610" height="255" loading="lazy" decoding="async" alt="Cabecera del perfil de Instagram de Woofoscopes: Horóscopos y astrología para tu perrito, 34 publicaciones y unos 1.700 seguidores">
+      <figcaption class="label">FR 04 · CABECERA DE PERFIL</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <p class="link-row"><a class="textlink" href="https://www.instagram.com/woofoscopes/" target="_blank" rel="noopener noreferrer">Abrir @woofoscopes en Instagram</a> · <a class="textlink" href="https://www.instagram.com/reel/DDoDWLuiQNk/" target="_blank" rel="noopener noreferrer">Ver este reel en Instagram</a></p>
+    <p class="label tags">Branding · Planificación de contenidos · Diseño gráfico · Textos · Reels</p>
+  </div>
+</section>
+
+<section class="sheet" aria-labelledby="h-photo">
+  <div class="wrap">
+    <p class="label eyebrow">HOJA DE CONTACTOS 02 · FOTOGRAFÍA</p>
+    <h2 id="h-photo">Mi fotografía</h2>
+    <p>Son mis propios perros, fotografiados con el móvil. Uso luz natural, me pongo a la altura del sujeto y espero el momento que muestra su personalidad.</p>
+    <p>Es la misma mirada para la luz y los momentos que aplicaría al fotografiar tus clases.</p>
+  </div>
+  <div class="strip" role="region" tabindex="0" aria-label="Fotogramas de mi fotografía, desliza para ver más">
+    <figure class="frame">
+      <img src="../img/dog-1-480.webp" srcset="../img/dog-1-480.webp 480w, ../img/dog-1-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1025" loading="lazy" decoding="async" alt="Un perro negro descansando en un banco de madera bajo la cálida luz de la tarde, mirando a la cámara">
+      <figcaption class="label">FR 01 · MÓVIL · LUZ NATURAL</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/dog-2-480.webp" srcset="../img/dog-2-480.webp 480w, ../img/dog-2-738.webp 738w" sizes="(max-width: 600px) 70vw, 420px" width="738" height="1400" loading="lazy" decoding="async" alt="Un perro negro tumbado sobre baldosas de terracota, fotografiado desde arriba, con una pelota de tenis fuera de su alcance">
+      <figcaption class="label">FR 02 · MÓVIL · LUZ NATURAL</figcaption>
+    </figure>
+    <figure class="frame">
+      <img src="../img/dog-3-480.webp" srcset="../img/dog-3-480.webp 480w, ../img/dog-3-960.webp 960w" sizes="(max-width: 600px) 70vw, 420px" width="960" height="1004" loading="lazy" decoding="async" alt="Primer plano de un perro negro con las orejas erguidas y los ojos ámbar, con luz suave de ventana">
+      <figcaption class="label">FR 03 · MÓVIL · LUZ NATURAL</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!--
+VIDEO SLOT: not shown until Chris supplies a 10-30 s clip. Then add video/clip.mp4 and video/clip-poster.webp (both not made yet) and uncomment.
+<div class="wrap">
+  <figure class="video-frame">
+    <video muted playsinline loop preload="none" poster="../video/clip-poster.webp" width="360" height="640" aria-label="Clip corto de mi trabajo de fotografía y contenido">
+      <source src="../video/clip.mp4" type="video/mp4">
+    </video>
+    <figcaption class="label">FR 05 · REEL 9:16</figcaption>
+  </figure>
+</div>
+-->
+
+<section class="sheet" id="ideas" aria-labelledby="h-ideas">
+  <div class="wrap">
+    <p class="label eyebrow">HOJA DE CONTACTOS 03 · IDEAS PARA DICIEMBRE</p>
+    <h2 id="h-ideas">Ideas para diciembre en <span>La Bodega del Masaje</span></h2>
+    <p class="intro">Unas cuantas ideas tras echar un vistazo a vuestra web. Encantado de darles forma con vosotros.</p>
+    <p>Enseñáis masaje en grupos reducidos en el casco histórico de Málaga, en C/ Echegaray 5, a dos minutos del Museo Picasso. Vuestro lema lo dice muy bien: <span>&ldquo;Se aprende masaje dando masaje&rdquo;</span>. El contenido de abajo intenta mostrar justo eso.</p>
+    <p class="note">Son ideas mías para esta conversación. Ahora mismo no trabajo con La Bodega del Masaje ni cuento con su respaldo.</p>
+
+    <ul class="shots">
+      <li>
+        <p class="label fmt">REEL 20-30 S</p>
+        <div>
+          <h3>Una mañana en clase</h3>
+          <p>Un reel de 20 a 30 segundos: manos, aceites, la guía de quien enseña y alumnado practicando. Caras, solo con permiso.</p>
+        </div>
+      </li>
+      <li>
+        <p class="label fmt">CARRUSEL</p>
+        <div>
+          <h3><span>Se aprende masaje dando masaje</span></h3>
+          <p>Un carrusel que muestra una técnica paso a paso, para que la gente vea cómo enseñáis.</p>
+        </div>
+      </li>
+      <li>
+        <p class="label fmt">REEL + HISTORIAS</p>
+        <div>
+          <h3><span>Regala calma</span></h3>
+          <p>Una campaña navideña para vuestros <span>vales regalo</span>, hasta el Día de Reyes, el 6 de enero, con reels e historias.</p>
+        </div>
+      </li>
+      <li>
+        <p class="label fmt">SERIE DE FOTOS</p>
+        <div>
+          <h3><span>Relax &amp; Wine</span> en Navidad</h3>
+          <p>Una serie de fotos que captura el ambiente: la sala, el vino y la luz de las velas.</p>
+        </div>
+      </li>
+      <li>
+        <p class="label fmt">RETRATO + FRASE</p>
+        <div>
+          <h3>Quien enseña y quien aprende</h3>
+          <p>Retratos breves con una frase de quien enseña o de quien aprende. Siempre con consentimiento.</p>
+        </div>
+      </li>
+      <li>
+        <p class="label fmt">HISTORIAS + FOTOS</p>
+        <div>
+          <h3>Nuestra esquina del casco antiguo</h3>
+          <p>Detrás de cámaras y la calle junto al Museo Picasso, para mostrar a la gente dónde estáis.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h3 class="plan-title">Un plan sencillo de 4 semanas para diciembre</h3>
+    <ol class="plan">
+      <li><span class="label week">SEMANA 1</span> Nuestra esquina del casco antiguo, y las primeras historias de <span>Regala calma</span>.</li>
+      <li><span class="label week">SEMANA 2</span> Una mañana en clase, y el carrusel con la técnica paso a paso.</li>
+      <li><span class="label week">SEMANA 3</span> <span>Relax &amp; Wine</span> en Navidad, y los retratos de quien enseña y quien aprende.</li>
+      <li><span class="label week">SEMANA 4</span> Reels e historias de <span>Regala calma</span>, con un último empujón hacia el Día de Reyes.</li>
+    </ol>
+    <p class="label marker"><span>REYES</span> · 6 ENE</p>
+    <p class="consent">Todas las personas que salgan en fotos o vídeos dan su consentimiento antes. Puedo llevar un formulario de consentimiento sencillo.</p>
+  </div>
+</section>
+
+<section class="sheet" aria-labelledby="h-how">
+  <div class="wrap">
+    <p class="label eyebrow">PROCESO · 4 PASOS</p>
+    <h2 id="h-how">Cómo trabajo</h2>
+    <ol class="how">
+      <li>Planifico el mes contigo, para acordar qué se muestra y cuándo.</li>
+      <li>Fotografío y grabo allí mismo, en tu espacio, con tu gente.</li>
+      <li>Edito y entrego contenido listo para publicar, con textos en español e inglés.</li>
+      <li>Programo y publico, y después te cuento qué funcionó.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sheet" id="build" aria-labelledby="h-build">
+  <div class="wrap">
+    <p class="label eyebrow">HOJA DE CONTACTOS 04 · PROYECTOS</p>
+    <h2 id="h-build">También construyo cosas</h2>
+    <p class="intro">No hace falta para este trabajo, pero suma: también puedo crear webs, apps y automatizaciones.</p>
+  </div>
+  <div class="strip" role="region" tabindex="0" aria-label="Cosas que he construido, desliza para ver más">
+    <article class="card">
+      <img src="../img/navigated-480.webp" srcset="../img/navigated-480.webp 480w, ../img/navigated-960.webp 960w" sizes="(max-width: 410px) 78vw, 320px" width="960" height="600" loading="lazy" decoding="async" alt="Captura de Navigated, una web para personas que piensan de forma diferente y buscan herramientas que se adapten a su forma de pensar">
+      <div class="card-body">
+        <h3>Navigated</h3>
+        <p>Una web que he diseñado y construido para personas que piensan de forma diferente, para ayudarlas a encontrar herramientas que encajen con su manera de pensar.</p>
+        <p class="link-row"><a class="textlink" href="https://cjbtester1.github.io/navigated/" target="_blank" rel="noopener noreferrer">Visitar la web<span class="sr-only"> de Navigated</span></a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="../img/palpedia-480.webp" srcset="../img/palpedia-480.webp 480w, ../img/palpedia-960.webp 960w" sizes="(max-width: 410px) 78vw, 320px" width="960" height="600" loading="lazy" decoding="async" alt="Captura de Palpedia+, una enciclopedia de fans del juego Palworld">
+      <div class="card-body">
+        <h3>Palpedia+</h3>
+        <p>Una enciclopedia de fans del juego Palworld con buscador, estadísticas, crianza y un mapa interactivo.</p>
+        <p class="note">Proyecto no oficial hecho por fans. Palworld es una marca registrada de Pocketpair, Inc.</p>
+        <p class="link-row"><a class="textlink" href="https://cjbtester1.github.io/palpedia-plus/" target="_blank" rel="noopener noreferrer">Visitar la web<span class="sr-only"> de Palpedia+</span></a></p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="../img/lantern-480.webp" srcset="../img/lantern-480.webp 480w, ../img/lantern-960.webp 960w" sizes="(max-width: 410px) 78vw, 320px" width="960" height="600" loading="lazy" decoding="async" alt="Pantalla de inicio de Lantern &amp; Crossroads de noche: un cruce de caminos iluminado por un farol en un bosque oscuro, con los botones New Journey y Continue">
+      <div class="card-body">
+        <h3>Lantern &amp; Crossroads</h3>
+        <p>Un librojuego interactivo en el navegador: una historia en la que cada elección te cambia.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pair">
+        <img src="../img/bbb-logged-417.webp" width="417" height="770" loading="lazy" decoding="async" alt="Lista de productos registrados en BestBeforeBuddy en modo oscuro, con fechas de apertura y etiquetas Warning u OK">
+        <img src="../img/bbb-details-417.webp" width="417" height="865" loading="lazy" decoding="async" alt="Detalle de un producto en BestBeforeBuddy en modo claro: una línea de tiempo de frescura con el código de barras, la categoría y la conservación del artículo">
+      </div>
+      <div class="card-body">
+        <h3>BestBeforeBuddy</h3>
+        <p>Una app para Android que te dice si un alimento abierto todavía se puede comer, con fotos, escaneo de códigos de barras y recordatorios.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="pair">
+        <img src="../img/sharedlife-green-480.webp" srcset="../img/sharedlife-green-480.webp 480w, ../img/sharedlife-green-667.webp 667w" sizes="(max-width: 410px) 39vw, 160px" width="667" height="1400" loading="lazy" decoding="async" alt="App SharedLife en un móvil con su tema de color verde">
+        <img src="../img/sharedlife-red-480.webp" srcset="../img/sharedlife-red-480.webp 480w, ../img/sharedlife-red-695.webp 695w" sizes="(max-width: 410px) 39vw, 160px" width="695" height="1400" loading="lazy" decoding="async" alt="App SharedLife en un móvil con su tema de color rojo">
+      </div>
+      <div class="card-body">
+        <h3>SharedLife</h3>
+        <p>Una app para Android para parejas: calendario compartido, tareas, dinero y recuerdos en un solo sitio, con temas de color.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <svg class="cain-svg" viewBox="0 0 340 220" role="img" aria-label="Diagrama: Cain, mi asistente de IA, en el centro, conectado con Memoria, Planificación, Recordatorios y Ayudantes de IA">
+        <g class="lines">
+          <line class="line" x1="170" y1="110" x2="81" y2="42"/>
+          <line class="line" x1="170" y1="110" x2="259" y2="42"/>
+          <line class="line" x1="170" y1="110" x2="81" y2="178"/>
+          <line class="line" x1="170" y1="110" x2="259" y2="178"/>
+        </g>
+        <rect class="node" x="8" y="24" width="146" height="36"/>
+        <text x="81" y="42">Memoria</text>
+        <rect class="node" x="186" y="24" width="146" height="36"/>
+        <text x="259" y="42">Planificación</text>
+        <rect class="node" x="8" y="160" width="146" height="36"/>
+        <text x="81" y="178">Recordatorios</text>
+        <rect class="node" x="186" y="160" width="146" height="36"/>
+        <text x="259" y="178">Ayudantes de IA</text>
+        <circle class="core" cx="170" cy="110" r="38"/>
+        <text class="core-label" x="170" y="110">Cain</text>
+      </svg>
+      <div class="card-body">
+        <h3>Cain</h3>
+        <p>Mi asistente personal de IA, construido sobre Claude Code. Recuerda el contexto entre sesiones, planifica el trabajo, guarda notas y recordatorios, y coordina otras herramientas de IA.</p>
+        <p>Para un cliente, eso se traduce en entregas más rápidas, textos para redes en español e inglés y calendarios de contenido bien organizados.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-text">
+        <h2 class="big">Hablamos.</h2>
+        <p class="btns">
+      
+          <a class="btn btn-primary" href="https://wa.me/34672885256" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        </p>
+        <p class="number">+34 672 885 256</p>
+        <p>O por Instagram: <a class="textlink" href="https://www.instagram.com/cjbruckshaw/" target="_blank" rel="noopener noreferrer">@cjbruckshaw</a></p>
+        <p>O por correo: <a class="textlink" href="&#109;&#97;&#x69;&#108;&#x74;&#111;&#58;&#x62;&#114;&#117;&#99;&#107;&#115;&#x68;&#97;&#119;&#x63;&#x68;&#x72;&#105;&#x73;&#64;&#x67;&#109;&#97;&#105;&#108;&#x2e;&#99;&#x6f;&#x6d;">Mándame un correo</a></p>
+        <p class="small">Consúltame tarifas y disponibilidad.</p>
+        <p class="small">&copy; 2026 Chris</p>
+      </div>
+      <figure class="me">
+        <img src="../img/profile-320.webp" srcset="../img/profile-320.webp 320w, ../img/profile-640.webp 640w" sizes="(min-width: 640px) 200px, 160px" width="640" height="800" loading="lazy" decoding="async" alt="Chris con luz cálida de tarde y una camisa de lino abierta">
+        <figcaption class="label">ESE SOY YO · MÁLAGA</figcaption>
+      </figure>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
